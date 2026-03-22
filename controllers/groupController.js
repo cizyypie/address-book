@@ -1,7 +1,7 @@
 import Groups from "../models/Groups.js";
 import view from "../views/view.js";
 
-class GroupController {
+class groupController {
   static create(groupName) {
     Groups.create(groupName)
       .then(() => view.success("Group created"))
@@ -21,10 +21,10 @@ class GroupController {
   }
 
   static showGroups() {
-    Groups.showAll()
+    Groups.showGroups()
       .then((data) => view.showGroups(data))
       .catch((err) => view.error(err));
   }
 }
 
-export default GroupController;
+export default groupController;

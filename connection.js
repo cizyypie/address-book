@@ -1,4 +1,6 @@
-let sqlite3 = require("sqlite3").verbose();
-let db = new sqlite3.Database("./address_book.db");
+import sqlite3 from 'sqlite3';
+
+const sqlite = sqlite3.verbose();
+const db = new sqlite.Database("./address_book.db");
 
 export default db;

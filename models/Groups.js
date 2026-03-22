@@ -8,14 +8,10 @@ class Groups {
 
   static create(groupName) {
     return new Promise((resolve, reject) => {
-      db.run(
-        `INSERT INTO Groups VALUES (null, ?)`,
-        [groupName],
-        (err) => {
-          if (err) reject(err);
-          else resolve();
-        }
-      );
+      db.run(`INSERT INTO Groups VALUES (null, ?)`, [groupName], (err) => {
+        if (err) reject(err);
+        else resolve();
+      });
     });
   }
 
@@ -27,22 +23,29 @@ class Groups {
         function (err) {
           if (err) reject(err);
           else resolve({ updatedRows: this.changes });
-        }
+        },
       );
     });
   }
 
   static delete(id) {
     return new Promise((resolve, reject) => {
-      db.run(`DELETE FROM Groups WHERE id = ?`, [id], function (err) {
-        if (err) reject(err);
-        else if (this.changes === 0) reject("Group not found");
-        else resolve({ deletedRows: this.changes });
-      });
+      db.run(
+        `DELETE FROM GroupContact WHERE GroupId = ?`,
+        [id],
+        function (err) {
+          if (err) return reject(err);
+          db.run(`DELETE FROM Groups WHERE id = ?`, [id], function (err) {
+            if (err) reject(err);
+            else if (this.changes === 0) reject("Group not found");
+            else resolve({ deletedRows: this.changes });
+          });
+        },
+      );
     });
   }
 
-  static showAll() {
+  static showGroups() {
     const sql = `
       SELECT Groups.id, Groups.groupName, Contact.name
       FROM Groups

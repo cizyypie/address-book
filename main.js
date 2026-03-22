@@ -1,33 +1,34 @@
+import contactController from "../address-book/controllers/contactController.js";
+import groupController from "../address-book/controllers/groupController.js";
+import contactGroupController from "../address-book/controllers/contactGroupController.js";
+import view from "../address-book/views/view.js"
+
 const args = process.argv.slice(2) 
-// slice(2) removes 'node' and 'main.js'
-// now args[0] = 'create', args[1] = 'Contact', etc.
 
 if (args[0] === 'create' && args[1] === 'Contact') {
-  contactController.createContact(args[2], args[3], args[4], args[5])
-  // args[2] = name → 'John'
-  // args[3] = phoneNumber → '08123'
-  // args[4] = company → 'Google'
-  // args[5] = email → 'john@gmail.com'
+    contactController.create(args[2], args[3], args[4], args[5]);
+} else if (args[0] === 'update' && args[1] === 'Contact') {
+    contactController.update(args[2], args[3], args[4], args[5], args[6]);
+} else if (args[0] === 'delete' && args[1] === 'Contact') {
+    ContactController.delete(args[2]);
+} else if (args[0] === 'showContact') {
+    contactController.showContact(); 
+} else if (args[0] === 'create' && args[1] === 'Groups') {
+    groupController.create(args[2]);
+} else if (args[0] === 'update' && args[1] === 'Groups') {
+    groupController.update(args[2], args[3], args[4]);
+} else if (args[0] === 'delete' && args[1] === 'Groups') {
+    groupController.delete(args[2]);
+} else if (args[0] === 'showGroups') {
+    groupController.showGroups();
+} else if (args[0] === 'create' && args[1] === 'ContactGroups') {
+    contactGroupController.create(args[2], args[3]);
+} else if (args[0] === 'update' && args[1] === 'ContactGroups') {
+    contactGroupController.update(args[2], args[3], args[4]);
+} else if (args[0] === 'delete' && args[1] === 'ContactGroups') {
+    contactGroupController.delete(args[2]);
+} else if (args[0] === 'showContactGroups') {
+    contactGroupController.showContactGroups();
+} else if (args[0] === 'help') {
+    view.help();
 }
-
-
-
-/*
-====================
-ADDRESS BOOK COMMAND
-====================
-
-> node main.js create Contact <name> <phoneNumber> <company> <email>
-> node main.js update Contact <id> <name> <phoneNumber> <company> <email>
-> node main.js delete Contact <id>
-> node main.js showContact
-> node main.js create Groups <groupName>
-> node main.js update Groups <id> <groupName>
-> node main.js delete Groups <id>
-> node main.js showGroups
-> node main.js create ContactGroups <contactId> <groupId>
-> node main.js update ContactGroups <id> <contactId> <groupId>
-> node main.js delete ContactGroups <id> 
-> node main.js help
-
-*/

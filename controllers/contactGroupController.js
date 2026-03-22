@@ -1,7 +1,7 @@
 import ContactGroup from "../models/ContactGroups.js";
 import view from "../views/view.js";
 
-class ContactController {
+class contactGroupController {
   static create(contactId, groupId) {
     ContactGroup.create(contactId, groupId)
       .then(() => {
@@ -32,10 +32,10 @@ class ContactController {
       });
   }
 
-  static showAll() {
-    ContactGroupshowAll()
+  static showContactGroups() {
+    showContactGroups()
       .then((data) => {
-        view.showContactGroup(data);
+        view.showContactGroups(data);
       })
       .catch((err) => {
         view.error(err);
@@ -43,4 +43,4 @@ class ContactController {
   }
 }
 
-export default ContactController;
+export default contactGroupController;

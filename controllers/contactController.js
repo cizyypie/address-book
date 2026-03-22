@@ -1,7 +1,7 @@
 import Contact from "../models/Contact.js";
 import view from "../views/view.js";
 
-class ContactController {
+class contactController {
   static create(name, phoneNumber, company, email) {
     Contact.create(name, phoneNumber, company, email)
       .then(() => view.success("Contact created"))
@@ -27,4 +27,4 @@ class ContactController {
   }
 }
 
-export default ContactController;
+export default contactController;
